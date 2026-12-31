@@ -1,0 +1,5 @@
+# @package _global_
+# Visual AntMaze, 3-level H-JEPA: original planner.
+defaults:
+  - /ant_l3@_global_
+  - _self_

@@ -1,0 +1,9 @@
+# @package _global_
+# OGBench Cube, 3-level H-JEPA: MetaPlan-E.
+defaults:
+  - /cube_l3@_global_
+  - _self_
+
+metaplan:
+  tau1: null  # no level-1 control
+  tau2: 0.95  # level-2 PPA threshold

@@ -1,0 +1,12 @@
+# @package _global_
+# Visual AntMaze, 2-level H-JEPA: original planner with warm-started level-2 replans.
+defaults:
+  - /ant_l2@_global_
+  - _self_
+
+metaplan:
+  tau1: null  # no level-1 control
+  tau2: null  # replan level 2 at every call
+  warm_start:  # level-2 replans continue the previous plan
+    num_samples: 200
+    n_steps: 30

@@ -1,0 +1,13 @@
+# @package _global_
+# Visual AntMaze, 2-level H-JEPA: MetaPlan-E.
+defaults:
+  - /ant_l2@_global_
+  - _self_
+
+metaplan:
+  tau1: 0.9  # level-1 PPA threshold
+  lam: 0.4  # weight of computation in the MVM decision
+  tau2: 0.9  # level-2 PPA threshold
+  warm_start:  # level-2 replans continue the previous plan
+    num_samples: 200
+    n_steps: 30

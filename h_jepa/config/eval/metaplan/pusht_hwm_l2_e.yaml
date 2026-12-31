@@ -1,0 +1,13 @@
+# @package _global_
+# Push-T, 2-level HWM: MetaPlan-E.
+defaults:
+  - /pusht_l2@_global_
+  - _self_
+
+eval:
+  eval_budget: 150
+
+metaplan:
+  tau1: 0.9  # level-1 PPA threshold
+  lam: 0.4  # weight of computation in the MVM decision
+  tau2: 0.9  # level-2 PPA threshold

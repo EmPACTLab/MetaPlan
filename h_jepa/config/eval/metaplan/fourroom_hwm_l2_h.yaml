@@ -1,0 +1,10 @@
+# @package _global_
+# FourRoom Distractors, 2-level HWM: MetaPlan-H.
+defaults:
+  - /fourroom_l2@_global_
+  - _self_
+
+metaplan:
+  tau1: 0.9  # level-1 PPA threshold
+  lam: 0.2  # weight of computation in the MVM decision
+  tau2: null  # replan level 2 at every call

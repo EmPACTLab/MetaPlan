@@ -1,0 +1,8 @@
+# @package _global_
+# Push-T, 3-level H-JEPA: original planner.
+defaults:
+  - /pusht_l3@_global_
+  - _self_
+
+eval:
+  eval_budget: 150

@@ -1,0 +1,10 @@
+# @package _global_
+# OGBench Cube, 3-level H-JEPA: MetaPlan-H.
+defaults:
+  - /cube_l3@_global_
+  - _self_
+
+metaplan:
+  tau1: 0.9  # level-1 PPA threshold
+  lam: 0.4  # weight of computation in the MVM decision
+  tau2: null  # replan level 2 at every call
