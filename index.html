@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worth a Second Thought? Metacognitive Planning with Hierarchical Latent World Models</title>
+<meta name="description" content="MetaPlan decides during execution when to revise a hierarchical plan and how much of it to revise, using the world model's imagination.">
+<meta property="og:title" content="Worth a Second Thought? Metacognitive Planning with Hierarchical Latent World Models">
+<meta property="og:description" content="MetaPlan decides during execution when to revise a hierarchical plan and how much of it to revise.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://empactlab.github.io/MetaPlan/">
+<meta property="og:image" content="https://empactlab.github.io/MetaPlan/static/img/idea.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23b5461a'/><path d='M7 23V10l9 8 9-8v13' fill='none' stroke='white' stroke-width='3.4' stroke-linejoin='round' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/style.css?v=2">
+<script>try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">MetaPlan</a>
+    <div class="links"><a href="#overview">Overview</a><a href="#videos">Videos</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div>
+    <a class="lab" href="https://empactlab.github.io/EmPACT-Lab/">EmPACT Lab ↗</a>
+    <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false" title="Switch between light and dark mode">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+    </button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="orgs">
+      <a href="https://www.ntu.edu.sg/"><img src="static/img/ntu.png" alt="Nanyang Technological University, Singapore" width="334" height="120"></a>
+      <a href="https://empactlab.github.io/EmPACT-Lab/"><img src="static/img/empact.png" alt="EmPACT Lab" width="322" height="120"></a>
+    </div>
+    <h1>Worth a Second Thought? Metacognitive Planning with Hierarchical Latent World Models</h1>
+    <p class="authors">Pham Tien Du, Zinan Liu, Addison Lin Wang<sup>*</sup></p>
+    <p class="aff"><a href="https://empactlab.github.io/EmPACT-Lab/">EmPACT Lab</a>, Nanyang Technological University, Singapore</p>
+    <p class="corr"><sup>*</sup>Corresponding author</p>
+    <div class="btns">
+      <!-- PAPER: replace this span with <a href="https://arxiv.org/abs/ID">Paper</a> once the arXiv ID exists -->
+      <span>Paper (coming soon)</span>
+      <a class="main" href="https://github.com/EmPACTLab/MetaPlan">Code</a>
+      <a href="https://github.com/EmPACTLab/MetaPlan#data-and-checkpoints">Data &amp; models</a>
+      <a href="#videos">Videos</a>
+    </div>
+    <p class="lead">Hierarchical planners re-solve their plans at fixed intervals, even when the current plan still works. <b>MetaPlan</b> decides during execution <b>when</b> to revise a plan and <b>how much</b> of it to revise. It leaves the world model and the solver unchanged.</p>
+    <div class="stats">
+      <div class="stat h">
+        <p class="what">Higher success</p>
+        <p class="num">48.0 <i>→</i> 61.3%</p>
+        <p class="desc">success on Push-T at a similar planning cost, with <b>MetaPlan-H</b></p>
+      </div>
+      <div class="stat e">
+        <p class="what">Less computation</p>
+        <p class="num">−68% FLOPs</p>
+        <p class="desc">on FourRoom, while success rises from 80.7% to 86.7%, with <b>MetaPlan-E</b></p>
+      </div>
+      <div class="stat">
+        <p class="what">Plug and play</p>
+        <p class="num">&lt; 1% overhead</p>
+        <p class="desc">added to planning, with no world-model retraining</p>
+      </div>
+    </div>
+    <p class="note">Success and FLOPs are for H-JEPA with 2 levels. See <a href="#results">all results</a>.</p>
+  </div>
+</header>
+
+<main>
+<section class="wrap sec" id="overview">
+  <h2>Abstract</h2>
+  <p class="abstract">Hierarchical latent world models enable long-horizon visual planning by decomposing tasks into high-level subgoals and low-level actions. However, existing planners re-solve their plans at fixed intervals, regardless of whether the committed plan is still on track. This spends computation re-deriving valid plans while leaving failing ones uncorrected. In contrast, humans monitor their plans and reconsider them only when further deliberation is worth its cost. Inspired by this metacognitive ability, we propose <b>MetaPlan</b>, a metacognitive planning framework that decides during execution <em>when</em> to revise a hierarchical plan and <em>how much</em> of it to revise. Our key idea is to use world-model imagination to anticipate the value of rethinking before paying for it. MetaPlan separates metacognitive monitoring from control. That is, <b>Plan Progress Acceptability (PPA)</b> monitors whether a committed plan still delivers its expected progress, while a <b>Metacognitive Value Model (MVM)</b> predicts the benefit of each candidate revision, from a minor repair to a full replan, before computing it. Learned entirely from imagined revisions, MVM requires no additional environment interaction, reward supervision, or world-model retraining. Across four benchmarks with H-JEPA and HWM, our MetaPlan achieves a superior success-computation trade-off. At comparable computation, it achieves competitive or better success in most settings, improving it by up to <b>13.3 percentage points</b> on Push-T. With reduced computation, it cuts planning FLOPs by up to <b>72%</b> while maintaining or improving success. With less than 1% overhead, MetaPlan serves as a plug-and-play module for existing hierarchical planners.</p>
+</section>
+
+<section class="wrap sec" id="idea">
+  <h2>Rethink only when it is worth the computation.</h2>
+  <figure class="fig"><img src="static/img/idea.png" width="1946" height="587" alt="A person keeps walking while the route is clear, and takes a small detour or a new route when it is blocked. MetaPlan likewise keeps a plan that is on track, and otherwise compares the gain and cost of revising 25%, 50% or 100% of it."></figure>
+  <div class="duo">
+    <article class="card ppa">
+      <h3>Monitoring: does the plan still deliver?</h3>
+      <p>Every plan carries an expectation of how much closer to its target it will bring the agent. <b>Plan Progress Acceptability (PPA)</b> rolls the remaining plan forward in the world model from the current state and assesses how much of that expected progress is still attainable.</p>
+      <p>The plan is kept while most of its expected progress remains attainable; otherwise, control is invoked. A detour that still leads to the target therefore need not trigger a revision. Each check requires a single forward rollout and no optimization.</p>
+    </article>
+    <article class="card mvm">
+      <h3>Control: how much of the plan should be revised?</h3>
+      <p>Candidate revisions range from re-optimizing the next action to a full replan. Their benefit is normally known only after they are computed. The <b>Metacognitive Value Model (MVM)</b> instead estimates the benefit of each candidate in advance.</p>
+      <p>MetaPlan selects the revision whose estimated benefit best justifies its computational cost, and keeps the current plan when none does. Only the selected revision is computed. MVM is learned entirely from the world model's imagination, without additional environment interaction or reward supervision.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap sec" id="videos">
+  <h2>Qualitative results</h2>
+  <p class="sub">The original planner and <b>MetaPlan-E</b> on the same task, with the same world model.</p>
+  <div class="chips" id="envs" role="group" aria-label="Environment">
+    <button type="button" data-env="pusht" aria-pressed="true">Push-T</button>
+    <button type="button" data-env="cube" aria-pressed="false">Cube</button>
+    <button type="button" data-env="fourroom" aria-pressed="false">FourRoom</button>
+    <button type="button" data-env="ant" aria-pressed="false">AntMaze</button>
+  </div>
+  <figure class="vid">
+    <video id="vid" src="static/videos/pusht.mp4" poster="static/videos/pusht.jpg" width="960" height="632" muted loop playsinline preload="metadata"></video>
+    <div class="under"><figcaption id="cap" aria-live="polite"></figcaption><button type="button" id="toggle">Play</button></div>
+  </figure>
+  <p class="note">Selected episodes of 2-level H-JEPA (seed 42), the same tasks as in the paper's qualitative figure. Both planners run for the whole step budget, also after reaching the goal, and the counters include all of it. MetaPlan does not solve every task: see the <a href="#results">success rates</a>.</p>
+</section>
+
+<section class="wrap sec" id="method">
+  <h2>A meta level on top of an existing planner.</h2>
+  <figure class="fig"><a href="static/img/overview.png"><img src="static/img/overview.png" width="2200" height="1315" loading="lazy" alt="Overview of MetaPlan. PPA monitors the plans of both levels. When progress falls below the threshold, MVM predicts the outcome of each candidate revision and the best one is computed."></a>
+  <figcaption>The planner proposes plans at the object level (bottom). At the meta level (top), PPA checks each committed plan. When its progress falls below the threshold, MVM scores the candidate revisions in one pass, and only the selected one is computed.</figcaption></figure>
+  <div class="split">
+    <figure class="fig"><a href="static/img/mvm.png"><img src="static/img/mvm.png" width="1800" height="2438" loading="lazy" alt="MVM training on Push-T: a plan is perturbed, the solver revises it at several scopes, the frozen world model predicts each outcome, and MVM learns to predict the improvement."></a></figure>
+    <div class="text">
+      <h3>MVM learns from imagination</h3>
+      <p><b>Create situations.</b> Take a state, its recorded actions and a later target from the offline data. Perturb the actions to get a plan that may have gone wrong.</p>
+      <p><b>Revise at every scope.</b> The solver re-optimizes the first 1, 2, … actions of the plan, and the frozen world model predicts how close each revised plan gets to the target.</p>
+      <p><b>Learn the value.</b> MVM is trained to predict each improvement directly from the state, the plan and its imagined outcome. At test time it scores all revisions in one pass, before any of them is computed.</p>
+      <p>PPA and MVM together add less than 1% to the planning computation.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec" id="results">
+  <h2>More success at a similar cost, or similar success for less.</h2>
+  <p class="sub"><b>MetaPlan-H</b> revises the low-level plan and keeps the original high-level schedule. <b>MetaPlan-E</b> also skips high-level replans that are not needed.</p>
+  <div class="chips" id="models" role="group" aria-label="World model"></div>
+  <div class="panels" id="panels"></div>
+  <p class="note">Averages over 3 world-model seeds with 50 tasks each. TFLOPs count the planning computation of one episode.</p>
+  <h3 class="full">Full results</h3>
+  <p class="sub">Success (%) and planning computation (TFLOPs per episode). Small numbers show the change from the original planner. Bold marks the best result for each world model and environment.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Main results table"><table id="table"></table></div>
+</section>
+
+<section class="wrap sec" id="citation">
+  <h2>Citation</h2>
+  <div class="cite"><button type="button" id="copy">Copy</button>
+<pre id="bib">@misc{pham2026metaplan,
+  title  = {Worth a Second Thought? Metacognitive Planning with Hierarchical Latent World Models},
+  author = {Pham, Tien Du and Liu, Zinan and Wang, Addison Lin},
+  year   = {2026}
+}</pre></div>
+</section>
+</main>
+
+<footer class="wrap">MetaPlan builds on <a href="https://github.com/kevinghst/H-JEPA">H-JEPA</a>, <a href="https://github.com/lucas-maes/le-wm">LeWM</a> and <a href="https://github.com/galilai-group/stable-worldmodel">stable-worldmodel</a>.</footer>
+<script src="static/page.js?v=2"></script>
+</body>
+</html>
